@@ -7,7 +7,7 @@ template<std::size_t N,std::size_t S=48> class FixedCatalogue {
  struct Item{char id[S]{};char title[S]{};char category[S]{};char license[S]{};bool used=false;};
  std::array<Item,N> items_{};
  static bool valid(const char* s){return s&&*s&&std::strlen(s)<S;}
- static bool copy(char (&dst)[S],const char* src){if(!valid(src))return false;std::strncpy(dst,src,S-1);dst[S-1]='\\0';return true;}
+ static bool copy(char (&dst)[S],const char* src){if(!valid(src))return false;std::strncpy(dst,src,S-1);dst[S-1]='\0';return true;}
  public:
  bool add(const char* id,const char* title,const char* category,const char* license){
  if(!valid(id)||!valid(title)||!valid(category)||!valid(license))return false;
