@@ -1,0 +1,3 @@
+#include "catalogue/fixed_catalogue.hpp"
+#include <cassert>
+int main(){catalogue::FixedCatalogue<2> c;assert(!c.add(nullptr,"Title","Cat","CC0"));assert(c.add("schools","Schools","Education","CC0"));assert(!c.add("schools","Duplicate","Education","CC0"));assert(c.add("parks","Parks","Environment","MIT"));assert(!c.add("clinics","Clinics","Health","CC0"));assert(c.size()==2);assert(c.title_for("schools"));assert(!c.title_for("missing"));assert(!c.title_for(""));c.clear();assert(c.size()==0);return 0;}
